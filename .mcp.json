@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "evermont": {
+      "type": "http",
+      "url": "https://api.evermont.ai/mcp"
+    }
+  }
+}

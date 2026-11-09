@@ -1,0 +1,28 @@
+Evermont Plugin License
+
+Copyright (c) 2026 Evermont Inc. All rights reserved.
+
+This repository contains the Evermont plugin for AI agents: plugin manifests,
+connection settings, skill instructions, documentation and Evermont brand
+assets (the "Plugin"). Evermont Inc. ("Evermont") licenses the
+Plugin to you on the terms below.
+
+You may download, install and use the Plugin, and adapt its skill
+instructions for your organization's internal use, solely to connect a
+supported AI client to the Evermont service and to use that service under
+the Evermont Terms of Service (https://evermont.ai/terms) or another written
+agreement with Evermont. An organization may distribute the Plugin to its own
+members for the same purpose.
+
+No other right is granted. Without Evermont's prior written permission you
+may not sell, sublicense or publicly redistribute the Plugin or modified
+versions of it, or use it with any service other than Evermont. The Evermont
+name and logo are not licensed for any other use.
+
+THE PLUGIN IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL EVERMONT BE LIABLE
+FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM OR IN CONNECTION WITH
+THE PLUGIN OR ITS USE.
+
+Questions: hi@evermont.ai
