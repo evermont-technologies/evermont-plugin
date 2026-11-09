@@ -44,7 +44,7 @@ edits, or attaches anything to an Evermont filing.
    found".** The response's first note names the buckets that actually have
    something in it; an empty bucket is not an oversight, it means there is no
    such alternative. The buckets:
-   - `try_next` — complete argument objects, most promising first. Pass one
+   - `try_next` — complete argument objects, most promising first. Send any of them
      back to this tool verbatim. Each was already run, so `expected_count` is at
      least 1: a try_next never leads to another empty result.
    - `closest_filings` — near misses, **not matches**. Each row's `relaxation`
@@ -151,7 +151,7 @@ or `live_retrieval.try_instead` before telling the user nothing exists.
 `serff_filing_get` puts the same guidance in its not-found error. A `company_name`, `product_name` or
 `line_of_business` search in one state with no `query` may instead list SERFF's
 own filings as `live_retrieval.candidates`: they are leads, not indexed results;
-pass one's `fetch_with` to `serff_filings_search` to fetch it. `truncated: true`
+to fetch a candidate, send its `fetch_with` to `serff_filings_search`. `truncated: true`
 means SERFF matched more than the list shows, so narrow the search to see others.
 
 ## What the corpus covers
