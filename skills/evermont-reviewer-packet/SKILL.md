@@ -15,16 +15,16 @@ open item is listed.
 The packet follows the state and line of business, not a fixed template.
 What the reviewer must certify, which exhibits the state expects, and how
 the numbers must be presented come from the filing's own `requirements_get`
-rows, `templates_list`, and `filing_guidance_search` for that state and
+rows, `filing_document_get` (forms=true), and `filing_guidance_search` for that state and
 line — for example a North Carolina deviation carries an FC-038 actuarial
 certification and per-component exception pages, while a loss cost adoption
 carries the FC-112 exhibit set. Start from those, then cover:
 
-1. Filing context — `filing_get`, the answered `requirements_questions`, and
+1. Filing context — `filing_get`, the answered `requirements_get` (questions=true), and
    the `requirements_get` rows with their `authority` citations. State the
    intended purpose and users of the analysis and what it must not be used
    for (ASOP 41).
-2. Data, reconciliation and reliance — `filing_documents_list` for every
+2. Data, reconciliation and reliance — `filing_document_get` (list) for every
    source document (id, name, role); the `source_used` block from
    each `calculation_run` result (document, sheet, row count,
    `content_sha256`); the reconciliation of the data's premium and loss
@@ -67,29 +67,29 @@ carries the FC-112 exhibit set. Start from those, then cover:
    labelled as a consistency check, `loss-cost-indication` beside
    `overall-rate-indication`.
 7. Open items — unanswered intake questions, `blocked` and `needs_review`
-   rows, `review_locked` rows awaiting a person, and anything the reviewer
-   must decide or sign.
+   rows, `review_locked` rows still without a document (say what the
+   builder could not confirm), and anything the reviewer must decide or
+   sign.
 
 ## How to build it
 
-- `document_create` an Excel workbook: one sheet per calculation step
+- Build an Excel workbook with your own tools: one sheet per calculation step
   (inputs, settings, results), plus Data & Reconciliation, Selections,
   Changes Since Prior Filing and Open Items sheets, named and ordered the way
   the state's exhibits are; then a Word summary that indexes the workbook.
   Draft the summary only from the cited requirements, calculation results, and recorded selections. Write every derived figure as a live formula (a cell starting
   with `=`) referring to its inputs, so the reviewer can trace each number
   instead of trusting a pasted value; expect the PDF-rendering caveat for
-  uncached formulas and tell the filer. Add the PDF copy the state files
-  with `also_pdf: true`, or `document_create` with `pdf_of_document_id` for a
-  workbook already saved.
-- Save the raw calculation JSON with `document_create` (`content_text`) beside it (for example
-  `reviewer-packet/loss-development.json`) with a stable `idempotency_key`.
+  uncached formulas and tell the filer. Make the PDF copy the state files,
+  and check the workbook, the summary and the PDF in with `document_checkin`.
+- Save the raw calculation JSON with `document_checkin` (`content_text`) beside it (for example
+  `reviewer-packet/loss-development.json`).
 - `requirements_item_update` each row the packet satisfies: pass the
   workbook's `document_id` as `evidence_document_id` (this moves the row to
   `needs_review` for the reviewer) and list every file that serves the row in
   `fulfilled_by_deliverable_ids`. `target_file` alone only describes the
   row; it does not change its status.
-- `filing_documents_list` with `zip: true` and `role: workspace` — one link to
+- `filing_document_get` (list) with `zip: true` and `role: workspace` — one link to
   everything the agent produced, for the hand-off.
 - `filing_activity_list` with `include_disclosure_summary: true` last, so
   the packet records what the agent did.

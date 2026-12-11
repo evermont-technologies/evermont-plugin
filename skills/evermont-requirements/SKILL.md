@@ -8,7 +8,7 @@ description: "Determine what a US state requires for an insurance filing (forms,
 ## Per-filing requirements (filing-specific work queue)
 
 1. `filing_get` to confirm state / line of business / filing type.
-2. `requirements_questions` — the intake questions that decide which
+2. `requirements_get` (questions=true) — the intake questions that decide which
    requirements apply (state-specific first, then universal), each with
    `help` text and the current answer. Ask the user in plain language, a few
    at a time, and quote the help text; never guess an answer.
@@ -48,9 +48,9 @@ description: "Determine what a US state requires for an insurance filing (forms,
    Use `filing_guidance_search` to investigate gaps, verify what you find against the department's
    official site, and keep unverified questions open for a qualified reviewer.
 6. Work the matrix: resolve open questions from sources (`documents_search`)
-   or by asking the user, and produce the artifacts each requirement needs:
-   `document_fill` for an official PDF form, `document_create` for a Word or
-   Excel deliverable, `document_edit` to revise an existing Word document.
+   or by asking the user, and produce the artifacts each requirement needs
+   with your own tools (an official PDF form filled from `filing_document_get` (forms=true), a
+   Word or Excel deliverable), checking each one in with `document_checkin`.
 7. `requirements_item_update` — edit a row the way a person does on the
    filing's requirements page, writing to the same record. Statuses: `ready`
    = applicable and not yet worked; `blocked` = waiting on an input;
@@ -87,7 +87,7 @@ When there is no filing workspace:
   bulletin, circular or guidance).
 - The department's official site — verify current state DOI guidance newer than
   Evermont's research against it, and cite the page.
-- `serff_filings_search` / `serff_filing_get` / `serff_document_download` —
+- `serff_filings_search` / `serff_filing_get` / `serff_filing_get` (document_ref) —
   find prior public SERFF filing documents and preview an original
   (`download: true` for a temporary link to the file) without changing an
   Evermont filing.

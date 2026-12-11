@@ -24,6 +24,8 @@ individual policyholder.
   - **evermont-actuarial-calcs**: versioned ratemaking and reserving calculations that run on Evermont's servers.
   - **evermont-reviewer-packet**: the workpaper packet a signing actuary or compliance reviewer needs.
   - **evermont-drafting-qa**: regulator-ready filing language and pre-submission QA, drafted by your agent from state instructions, comparable SERFF filings and your filing's own sources.
+  - **evermont-editing-deliverables**: edit filing files with your own tools while Evermont keeps every version and who made it.
+  - **evermont-requirements-review**: a review of the finished filing before it is sent: complete, consistent, and checked against what the state asked comparable filings.
   - **evermont-serff-corpus**: search, inspect and download public SERFF filings without changing your own.
   - **evermont-research**: cited regulatory research across state guidance, SERFF precedent and your own documents.
   - **evermont-automations**: recurring objection, requirements and deadline routines on a schedule you own.

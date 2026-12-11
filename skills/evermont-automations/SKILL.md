@@ -25,7 +25,7 @@ Cadence: every weekday morning.
 > hours ago. For each
 > filing in the results call `objections_list`, and for a new letter that has
 > not been ingested call `objection_letter_ingest`, then
-> `objection_evidence_get`. Follow the evermont-objection-response deadline
+> `objections_list` (objection_id). Follow the evermont-objection-response deadline
 > rule: save only a stated response date via `filing_metadata_update` and
 > `filing_context.objectionResponseDueDate`; preserve the earliest unresolved date.
 > Never invent a date or assume a response period; ask if missing or ambiguous.
@@ -69,5 +69,5 @@ own scheduling feature. For example:
   run of your agent from cron, CI or an internal scheduler.
 
 Connect the `evermont` MCP server with your Evermont sign-in first.
-Every call uses your organization's Evermont credits, so prefer a
-daily cadence over an hourly one unless a filing is actively moving.
+Every call counts against your organization's monthly usage allowance,
+so prefer a daily cadence over an hourly one unless a filing is actively moving.

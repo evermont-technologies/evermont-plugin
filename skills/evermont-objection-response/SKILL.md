@@ -10,7 +10,7 @@ prepares drafts and evidence; humans review, approve, and submit.
 
 ## Find the filing and objection
 
-1. `filings_list` and `filing_get` — locate the filing workspace and confirm
+1. `filing_get` (list) and `filing_get` — locate the filing workspace and confirm
    state, line of business, filing type, carrier, and effective date.
 2. `objections_list` — check whether the letter already exists for the filing.
    Each objection carries its items with their status and the linked
@@ -20,8 +20,8 @@ prepares drafts and evidence; humans review, approve, and submit.
 ## Ingest a new objection letter
 
 If the letter is already attached to the filing, get its `document_id` from
-`filing_documents_list`. If not, upload it first with `filing_document_upload`
-and an `idempotency_key`, or paste the letter text directly.
+`filing_document_get` (list). If not, register it first with `document_checkin`,
+or paste the letter text directly.
 
 Call `objection_letter_ingest` with:
 - `filing_id`
@@ -52,7 +52,7 @@ upcoming event: flag it to the filer immediately.
 
 ## Gather evidence
 
-- `objection_evidence_get` — gather evidence for the whole letter, or pass
+- `objections_list` (objection_id) — gather evidence for the whole letter, or pass
   `item_id` to inspect one objection item at a time.
 - Review document refs, SERFF precedent refs, and matching requirement ids.
 - If the requirements matrix has not been built, use the
@@ -62,11 +62,11 @@ upcoming event: flag it to the filer immediately.
 
 - Draft the response yourself, one section per objection item,
   citing only the document refs, SERFF precedent refs, and requirement rows
-  returned by `objection_evidence_get` (never invent citations), then save it
-  with `document_create` (`filing_id`, `name` such as
-  "Objection response draft - <objection title>.md", `content_text` as
-  markdown, and a stable `idempotency_key`) so it appears in the filing's
-  workspace for review.
+  returned by `objections_list` (objection_id) (never invent citations), then save it
+  with `document_checkin` (`filing_id`, `name` such as
+  "Objection response draft - <objection title>.md", `sha256`,
+  `content_text` as markdown, `role: "workspace"`) so it appears in the
+  filing's workspace for review.
 - `objection_update` — after saving a response yourself, pass its
   `document_id` as `response_document_id` so the objection links to it.
   Record review `notes` and per-item progress in `items` (`item_id`,

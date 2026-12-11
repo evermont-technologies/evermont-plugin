@@ -18,8 +18,8 @@ edits, or attaches anything to an Evermont filing.
    insurance, filing type and status. To learn what a filing's documents say,
    open the filing (step 2) and read the documents themselves.
 
-   **Always pass `states`.** The corpus is searched one state at a time: for a
-   countrywide question, run one search per state and combine the results.
+   **Always pass `states`.** One call takes many states: for a countrywide
+   question, pass about ten codes per call rather than one search per state.
 
    **Rate changes.** SERFF's Rate Information is indexed for rate filings:
    `rate_impact_min` / `rate_impact_max` (percent; -100 to 0 for decreases),
@@ -78,7 +78,7 @@ edits, or attaches anything to an Evermont filing.
    every current document, plus a manifest with each file's `path_in_zip`. Use it when the
    user wants the filing rather than one document: one link, one click. It
    builds the archive on demand, so do not call it speculatively.
-   `serff_document_download` previews one original, and `serff_filing_get`
+   `serff_filing_get` (document_ref) previews one original, and `serff_filing_get`
    lists every document, paged: each has a `view_url` the user opens on
    Evermont, with no download link. Give the user that `view_url` when they
    want to see a document. Pass `download: true` only when the user asks to
@@ -91,7 +91,7 @@ edits, or attaches anything to an Evermont filing.
    request; it is labelled with what was relaxed for a reason.
 
 Download calls (`serff_filing_get` with `zip: true` or `download: true`, and
-`serff_document_download` with `download: true`)
+`serff_filing_get` (document_ref) with `download: true`)
 return URLs, not saved files. When the client permits network
 downloads and local file writes, fetch the requested originals into the
 `download_folder` path under the agent's current working folder (or the user's
@@ -112,11 +112,11 @@ For `serff_filing_get` with `download: true` (and with `zip: true` when it
 falls back to links), `documents` contains the documents that have a link and
 `failed_documents` identifies individual failures. Process every page
 (`next_cursor`), continue with the successful documents, report failures, and
-retry a failed document with `serff_document_download` if needed. A failed
+retry a failed document with `serff_filing_get` (document_ref) if needed. A failed
 link is not a missing filing.
 
 If the user explicitly wants one of those originals kept in an Evermont filing,
-use `filing_serff_reference_add` with its `document_ref` and the target
+use `document_checkin` (serff_document_ref) with its `document_ref` and the target
 `filing_id`. This is a separate write operation; corpus search and download
 never mutate a filing. The imported original is reference material, not
 regulatory authority or a submission-ready artifact.

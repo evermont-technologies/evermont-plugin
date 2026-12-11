@@ -65,16 +65,17 @@ not controlling authority.
    feed that result into the next module; fix the input or ask the user. A
    **warning** continues, but is carried verbatim into the reviewer packet —
    never summarized away.
-5. Save material results to the filing: `document_create` for an exhibit
-   workbook or memo (`also_pdf: true` where the state wants a PDF copy of
-   the exhibit), `document_create` with `content_text` for the raw result JSON.
+5. Save material results to the filing: build the exhibit workbook or memo
+   (and a PDF copy where the state wants one) with your own tools and check
+   each in with `document_checkin`; the raw result JSON goes in as
+   `content_text`.
 
 ## Data readiness from uploaded files
 
 Rate data lives in the spreadsheets the user uploaded, not in your context.
 Do not retype it.
 
-1. `filing_documents_list` — find the data file's `document_id`.
+1. `filing_document_get` (list) — find the data file's `document_id`.
 2. `calculation_run` with `source: {"document_id": "<id>", "sheet": "<name
    or index>", "header_row": 1}` and no `input_data` (or a partial
    `input_data` for the scalar inputs). Evermont reads the `.xlsx` / `.csv`

@@ -22,7 +22,7 @@ documents saved to the filing.
 4. `filing_guidance_search`, then `filing_guidance_search` with a row's `content_item_id` — the state's
    published filing instructions, checklist items and templates for this
    line and filing type (`kind`: `instruction`, `requirement`, `template`).
-5. `filing_documents_list`, `filing_document_get` and `documents_search` —
+5. `filing_document_get` (list), `filing_document_get` and `documents_search` —
    the uploaded forms, manual pages, exhibits and prior filings, and the
    organization's own earlier wording. Read a source before quoting it.
 6. `calculation_run` results — every figure in a narrative comes from a
@@ -35,7 +35,7 @@ documents saved to the filing.
    comparable public filings in the same state and line.
 2. `serff_filing_get` with a result's `filing_ref` — its document inventory;
    pick the filing description, memorandum, form or letter to compare with.
-3. `serff_document_download` with `download: true` — a temporary link to
+3. `serff_filing_get` (document_ref) with `download: true` — a temporary link to
    that original, to fetch and read before relying on it. Without
    `download: true` it returns only a preview link for the user.
 
@@ -44,7 +44,7 @@ example, not regulatory authority, and it may be out of date: match its
 structure, terms and level of detail, but write from this filing's facts and
 never copy another carrier's text or figures into a deliverable without
 review. Cite its SERFF tracking number when a reviewer should see the
-comparison. `filing_serff_reference_add` keeps one original with the filing
+comparison. `document_checkin` (serff_document_ref) keeps one original with the filing
 as labelled reference material, only when the filer asks.
 
 ## Deliverables
@@ -54,8 +54,8 @@ as labelled reference material, only when the filer asks.
   requirement rows and the state's instructions.
 - **Actuarial memorandum**: the narrative over the `calculation_run` chain,
   with each selection and its alternatives (evermont-reviewer-packet skill).
-- **Cover letter or transmittal**: check `templates_list` first; a listed
-  official form is filled with `templates_list` (`template_id`) then `document_fill`, never
+- **Cover letter or transmittal**: check `filing_document_get` (forms=true) first; a listed
+  official form is filled from `filing_document_get` (forms=true) (`template_id`, `download_url`), never
   rebuilt as a lookalike.
 - **Form comparison**: read the current and proposed forms with
   `filing_document_get` and tabulate added, removed and changed provisions
@@ -75,22 +75,20 @@ Write each check down with its result; never imply a check ran.
   form, and form numbers and edition dates agree across the forms, the form
   schedule and the filing description.
 - Requirements crosswalk: every applicable `requirements_get` row has a
-  deliverable in `filing_documents_list`; check public and confidential
+  deliverable in `filing_document_get` (list); check public and confidential
   copies separately where the state allows confidential treatment.
-- Save the checklist with `document_create` (`content_text`), then propose each finished
+- Save the checklist with `document_checkin` (`content_text`), then propose each finished
   deliverable on its row with `requirements_item_update`
   (`evidence_document_id`). A person certifies the row.
 
 ## Saving and revising
 
-- `document_create` — a real Word or Excel file on the filing; set
-  `also_pdf` to save a matching PDF beside it.
-- `document_edit` — revise an existing Word document by find-and-replace;
-  read it first and quote it exactly. It saves over the document; pass
-  `output_name` only for a separate copy.
-- `document_create` with only `pdf_of_document_id` — a PDF copy of a Word or
-  Excel document already on the filing.
-- `document_create` with `content_text` — markdown or plain-text notes and checklists, never
+- Write and revise Word and Excel files with your own tools, and make PDF
+  copies the same way. Keep every one in Evermont with `document_checkin`:
+  `phase: "before"` before each edit and `phase: "after"` with a
+  `change_note` after it, so the filing's history shows each version and who
+  made it.
+- `document_checkin` with `content_text` — markdown or plain-text notes and checklists, never
   text named as `.docx`, `.xlsx` or `.pdf`.
 
 ## Deterministic regulatory checks
