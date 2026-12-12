@@ -1,6 +1,6 @@
 {
   "name": "evermont",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Insurance regulatory filing desk for your AI agent: research public SERFF filings, work state filing requirements, run versioned actuarial calculations, and draft filing documents and objection responses in your Evermont account.",
   "author": {
     "name": "Evermont Inc.",
@@ -40,7 +40,7 @@
       "Run a rate indication: $42.0M premium, $32.46M losses, 0.62 permissible loss ratio"
     ],
     "brandColor": "#1C4A33",
-    "composerIcon": "./assets/composer-icon.png",
-    "logo": "./assets/logo.png"
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png"
   }
 }

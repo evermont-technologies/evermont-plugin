@@ -1,4 +1,4 @@
-![Evermont](assets/logo.png)
+![Evermont](.claude-plugin/icon.png)
 
 # Evermont
 
@@ -102,7 +102,7 @@ Ask your agent: *"Call evermont_whoami and confirm my Evermont connection."*
 
 ## Data and privacy
 
-This plugin contains only Markdown skills, JSON manifests and images. It runs
+This plugin contains only Markdown skills, JSON manifests and one icon image. It runs
 no programs, hooks or scripts on your computer, and it connects to one
 server, `https://api.evermont.ai/mcp`. When your agent calls an Evermont tool, the tool's inputs
 (for example filing details, search terms, or a document you ask it to
