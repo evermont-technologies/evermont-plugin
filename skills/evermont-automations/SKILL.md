@@ -63,11 +63,11 @@ own scheduling feature. For example:
 - **Claude Cowork**: a scheduled task (**Scheduled → New task**), which can
   use your connectors and plugins.
 - **ChatGPT and the Codex app**: ask in a chat to create a scheduled task,
-  with Evermont connected to that chat. The Codex CLI has no scheduler: run
-  `codex exec` with the prompt from cron or CI.
-- **Anything else**: your client's scheduling feature, or a non-interactive
-  run of your agent from cron, CI or an internal scheduler.
+  with Evermont connected to that chat. In the Codex CLI, use your own
+  scheduler to start a run with the prompt.
+- **Anything else**: your client's scheduling feature, or a scheduled
+  non-interactive run of your agent.
 
-Connect the `evermont` MCP server with your Evermont sign-in first.
+Each routine needs a signed-in Evermont connection.
 Every call counts against your organization's monthly usage allowance,
 so prefer a daily cadence over an hourly one unless a filing is actively moving.

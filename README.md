@@ -33,12 +33,6 @@ individual policyholder.
 You need an Evermont organization account. If your company does not have
 one yet, contact us at https://evermont.ai/contact or hi@evermont.ai.
 
-## Set up
-
-Setup steps for Claude Code, Claude Cowork, claude.ai, Codex and ChatGPT
-are at https://evermont.ai/docs. After adding Evermont to your agent, connect
-it and sign in with your Evermont account.
-
 ## Check the connection
 
 Ask your agent: *"Call evermont_whoami and confirm my Evermont connection."*
