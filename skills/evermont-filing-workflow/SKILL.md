@@ -400,7 +400,7 @@ When the person wants to report a bug, a wrong requirement or a suggestion, or
 agrees when you offer after something goes wrong, use `feedback_submit`:
 
 1. Write a short summary in your own words. Send no documents or filing contents,
-   and no rates, policyholder data or credentials.
+   and no rates, policyholder data or secrets.
 2. Show the person the exact text you will send and get a yes. Without a yes,
    send nothing.
 3. Call it with `category` (`bug`, `wrong_requirement` or `suggestion`), that

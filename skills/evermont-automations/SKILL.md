@@ -61,7 +61,7 @@ own scheduling feature. For example:
   scheduled task in the desktop app's Code tab also sees the servers on your
   machine.
 - **Claude Cowork**: a scheduled task (**Scheduled → New task**), which can
-  use your connectors and installed plugins.
+  use your connectors and plugins.
 - **ChatGPT and the Codex app**: ask in a chat to create a scheduled task,
   with Evermont connected to that chat. The Codex CLI has no scheduler: run
   `codex exec` with the prompt from cron or CI.

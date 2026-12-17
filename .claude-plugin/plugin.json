@@ -1,7 +1,7 @@
 {
   "name": "evermont",
   "displayName": "Evermont",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "Insurance regulatory filing desk for your AI agent: research public SERFF filings, work state filing requirements, run versioned actuarial calculations, and draft filing documents and objection responses in your Evermont account.",
   "author": {
     "name": "Evermont Inc.",

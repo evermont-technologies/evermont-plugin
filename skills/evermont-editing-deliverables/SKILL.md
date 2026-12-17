@@ -57,10 +57,9 @@ the loop above.
 
 ## Hashing and sending the file
 
-- With a shell: `shasum -a 256 <file>` or `sha256sum <file>`. Send only the
-  hash first; Evermont asks for the file only when it has not seen those
-  bytes.
-- With no shell and no way to upload: send a small file inline as
+- If you can compute the file's SHA-256 hash, send only the hash first;
+  Evermont asks for the file only when it has not seen those bytes.
+- If you cannot hash the file and have no way to upload it: send a small file inline as
   `content_text` (text and Markdown) or `content_base64`, and leave `sha256`
   out. Evermont fingerprints what you send.
 - A PDF made from a workbook or a Word file is its own document: check it in
