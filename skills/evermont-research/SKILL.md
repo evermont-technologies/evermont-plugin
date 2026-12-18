@@ -10,11 +10,11 @@ describes its own arguments and results.
 
 1. Ask which decision, period, states and programs matter, and compare like
    coverage on the same basis.
-2. Find filings with serff_filings_search (always pass states), then read
-   one with serff_filing_get and its pages before saying what a document
+2. Find filings with `serff_filings_search` (always pass `states`), then read
+   one with `serff_filing_get` and its pages before saying what a document
    says. An empty result is exact: try its suggestions before saying that
    nothing was found.
-3. For what a state requires or allows, use filing_guidance_search and open
+3. For what a state requires or allows, use `filing_guidance_search` and open
    the cited authority; check anything newer against the department's official
    site. Never answer a state-specific regulatory question from memory. A prior
    filing shows another carrier's approach, not what is required now.
@@ -23,5 +23,5 @@ describes its own arguments and results.
    apart from an approved one.
 5. Say what you searched and when, and leave gaps open.
 
-To report a problem to Evermont, use feedback_submit once the person has
+To report a problem to Evermont, use `feedback_submit` once the person has
 agreed to the exact text.
