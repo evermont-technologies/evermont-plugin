@@ -1,0 +1,46 @@
+{
+  "name": "evermont",
+  "version": "1.2.0",
+  "description": "Insurance data and analysis for insurers, MGAs and other insurance professionals making pricing, product and underwriting decisions.",
+  "author": {
+    "name": "Evermont Inc.",
+    "email": "hi@evermont.ai",
+    "url": "https://evermont.ai"
+  },
+  "homepage": "https://evermont.ai",
+  "repository": "https://github.com/evermont-technologies/evermont-plugin",
+  "license": "LicenseRef-Evermont-Proprietary",
+  "keywords": [
+    "insurance",
+    "serff",
+    "regulatory",
+    "rate-filing",
+    "pricing",
+    "compliance"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Evermont",
+    "shortDescription": "Insurance data and analysis",
+    "longDescription": "Evermont provides insurance data and analysis to help insurers, MGAs and other insurance professionals make better pricing, product and underwriting decisions. We combine regulatory filings, economic data and industry benchmarks so teams can understand competitors and judge market opportunities.\n\nCompare rate changes. Search public SERFF filings from 49 states and the District of Columbia by company, product, line, date and rate change. Tell a request from a regulatory decision, and check every figure against the filed page. Coverage and readable pages vary by state, line and date.\n\nCompare what competitors charge. Read their rate pages, base rates and rating factors, and see how each rates the same risk.\n\nWatch the market. Track new filings and decisions from the competitors, states and lines you care about, with a weekly digest and same-day alerts on big rate moves.\n\nCheck state guidance with cited sources. Evermont does not give legal advice.\n\nSign in with your Evermont organization account. The bundled skills guide your agent through each workflow.",
+    "developerName": "Evermont Inc.",
+    "category": "Business & Operations",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://evermont.ai",
+    "supportURL": "https://evermont.ai/contact",
+    "privacyPolicyURL": "https://evermont.ai/privacy",
+    "termsOfServiceURL": "https://evermont.ai/terms",
+    "defaultPrompt": [
+      "Compare two recent NC homeowners rate filings in SERFF. Show each requested change and link to its supporting page.",
+      "Compare the base rates and age factors three Pennsylvania pet insurers filed for dogs, with a link to each rate page.",
+      "Which homeowners insurers filed rate changes in Illinois last month, and which were the largest?"
+    ],
+    "brandColor": "#1C4A33",
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png"
+  }
+}
