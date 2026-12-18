@@ -1,5 +1,3 @@
-![Evermont](.claude-plugin/icon.png)
-
 # Evermont
 
 Evermont gives insurers, MGAs and other insurance professionals the evidence
@@ -103,7 +101,7 @@ Try these:
 
 ## Data and privacy
 
-This plugin contains only Markdown skills, JSON manifests and one icon image. It runs
+This plugin contains only Markdown skills and JSON manifests. It runs
 no programs, hooks or scripts on your computer, and it connects to one
 server, `https://api.evermont.ai/mcp`. When your agent calls an Evermont tool, the tool's inputs
 (for example search terms, companies, states and lines) are sent over HTTPS to that server and handled under your

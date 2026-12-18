@@ -1,7 +1,7 @@
 {
   "name": "evermont",
   "displayName": "Evermont",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Insurance data and analysis for insurers, MGAs and other insurance professionals making pricing, product and underwriting decisions.",
   "author": {
     "name": "Evermont Inc.",
@@ -19,7 +19,6 @@
     "pricing",
     "compliance"
   ],
-  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://evermont.ai/docs",
   "supportUrl": "https://evermont.ai/contact",
   "privacyPolicyUrl": "https://evermont.ai/privacy",
