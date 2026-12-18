@@ -226,4 +226,4 @@ agrees when you offer after something goes wrong, use `feedback_submit`:
    retry does not send it twice. It does not count toward the usage allowance.
 
 If `feedback_submit` is not available on this connection, tell the person to
-email hi@evermont.ai instead.
+contact Evermont support instead.
