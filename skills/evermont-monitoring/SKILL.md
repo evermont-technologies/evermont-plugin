@@ -5,13 +5,13 @@ description: "Keep a regular watch on competitors' rate, rule and form filings: 
 
 # Evermont Competitor Monitoring
 
-`monitoring_get` returns a digest of what competitors filed or had decided in
+monitoring_get returns a digest of what competitors filed or had decided in
 a period, for a saved watchlist or for companies, states and lines given in
-the call. `monitoring_manage` saves and changes watchlists.
+the call. monitoring_manage saves and changes watchlists.
 
 - Weekly review: each watchlist over the last 7 days. For each competitor that
   filed, say what changed, the requested and indicated change, and any flag.
-  Read the supporting page with `serff_filing_get` before quoting a figure.
+  Read the supporting page with serff_filing_get before quoting a figure.
 - Big rate moves: daily, over the last day, flagged filings only. Say plainly
   when there are none.
 - Monthly summary: last month by state and line, with the average and range of
